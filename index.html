@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Notas UNIVESP</title>
+
+<!-- Fonte Poppins do Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome para ícones -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<!-- CSS principal -->
+<link rel="stylesheet" href="style.css">
+
+<!-- Ícone do site -->
+<link rel="icon" type="image/x-icon" href="./assets/icon.ico">
+</head>
+<body>
+
+    <!-- ===== Header (barra superior fixa) ===== -->
+    <header class="header">
+        <!-- Título principal do app -->
+        <h1>Calculadora de Notas UNIVESP</h1>
+
+        <!-- Ícones do header (ex.: botão home) -->
+        <div class="header-icons">
+            <!-- Botão para voltar à tela inicial -->
+            <span id="home-btn" class="icon">
+                <i class="fa-solid fa-house"></i>
+            </span>
+        </div>
+    </header>
+
+    <!-- ===== Container centralizado para o conteúdo principal ===== -->
+    <div class="container">
+        <main class="main">
+
+            <!-- ===== Tela Inicial ===== -->
+            <section class="screen active-screen" id="screen-home">
+                <div class="card">
+                    <h2>O que você deseja fazer?</h2>
+                    <p>Escolha entre calcular suas médias finais ou simular a nota necessária para aprovação.</p>
+
+                    <!-- Botões para cálculos de média -->
+                    <div class="button-group">
+                        <button class="btn" id="btn-media-regular">
+                            <i class="fa-solid fa-chart-simple"></i> Calcular Média Final Regular
+                        </button>
+                        <button class="btn" id="btn-media-exame">
+                            <i class="fa-solid fa-file-pen"></i> Calcular Média Final no Exame
+                        </button>
+                    </div>
+
+                    <h2 style="margin-top: 20px;">Quer saber a nota que precisa tirar na prova?</h2>
+                    <p>Use a simulação para descobrir a nota mínima necessária para aprovação.</p>
+
+                    <!-- Botões para simulação de notas -->
+                    <div class="button-group">
+                        <button class="btn" id="btn-simular-regular">
+                            <i class="fa-solid fa-calculator"></i> Simular Nota Necessária (Regular)
+                        </button>
+                        <button class="btn" id="btn-simular-exame">
+                            <i class="fa-solid fa-calculator"></i> Simular Nota Necessária (Exame)
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== Tela: Média Regular ===== -->
+            <section class="screen" id="screen-media-regular">
+                <div class="card">
+                    <h2>Calcule sua média final regular</h2>
+                    <p>Digite a média final das avaliações ou insira cada nota semanal individualmente.</p>
+
+                    <!-- Input de média final das avaliações (nota única) -->
+                    <input type="number" class="input" id="media-final-avaliativas" placeholder="Média Final das Avaliativas" min="0" max="10">
+
+                    <!-- Botão que alterna inputs individuais -->
+                    <button type="button" class="toggle-inputs" data-target="notas-individuais">
+                        <i class="fa-solid fa-list-check"></i> Inserir notas semanais individualmente
+                    </button>
+
+                    <!-- Inputs individuais por semana, inicialmente ocultos -->
+                    <div id="notas-individuais" class="hidden-inputs">
+                        <input type="number" class="input" id="nota-semana1" placeholder="Semana 1" min="0" max="10">
+                        <input type="number" class="input" id="nota-semana2" placeholder="Semana 2" min="0" max="10">
+                        <input type="number" class="input" id="nota-semana3" placeholder="Semana 3" min="0" max="10">
+                        <input type="number" class="input" id="nota-semana4" placeholder="Semana 4" min="0" max="10">
+                        <input type="number" class="input" id="nota-semana5" placeholder="Semana 5" min="0" max="10">
+                        <input type="number" class="input" id="nota-semana6" placeholder="Semana 6" min="0" max="10">
+                        <input type="number" class="input" id="nota-semana7" placeholder="Semana 7" min="0" max="10">
+                    </div>
+
+                    <!-- Input da nota da prova regular -->
+                    <input type="number" class="input" id="nota-prova-regular" placeholder="Nota da Prova Regular" min="0" max="10">
+
+                    <!-- Instrução ao usuário -->
+                    <p style="font-weight: bold; margin-top: 15px;">
+                        Clique em Calcular para ver sua média final e se você foi aprovado.
+                    </p>
+
+                    <!-- Botão para calcular média regular -->
+                    <button class="btn" id="btn-calcular-regular">
+                        <i class="fa-solid fa-check"></i> Calcular
+                    </button>
+                </div>
+            </section>
+
+            <!-- ===== Tela: Média de Exame ===== -->
+            <section class="screen" id="screen-media-exame">
+                <div class="card">
+                    <h2>Calcule sua média final no exame</h2>
+                    <p>Informe a sua média final regular que levou ao exame e a nota da prova de exame.</p>
+
+                    <!-- Inputs da média regular e nota da prova de exame -->
+                    <input type="number" class="input" id="media-regular-exame" placeholder="Média Regular (0 a 5)" min="0" max="5">
+                    <input type="number" class="input" id="nota-prova-exame" placeholder="Nota da Prova de Exame" min="0" max="10">
+
+                    <!-- Botão para calcular média no exame -->
+                    <button class="btn" id="btn-calcular-exame">
+                        <i class="fa-solid fa-check"></i> Calcular
+                    </button>
+                </div>
+            </section>
+
+            <!-- ===== Tela: Simulação Média Regular ===== -->
+            <section class="screen" id="screen-simular-regular">
+                <div class="card">
+                    <h2>Simule a nota necessária para aprovação regular</h2>
+                    <p>Digite a média das avaliações ou insira cada nota semanal para calcular a nota mínima que precisa na prova.</p>
+
+                    <!-- Input média das avaliações para simulação -->
+                    <input type="number" class="input" id="media-final-avaliativas-sim" placeholder="Média Final das Avaliativas" min="0" max="10">
+
+                    <!-- Botão que alterna inputs individuais de simulação -->
+                    <button type="button" class="toggle-inputs" data-target="notas-individuais-sim">
+                        <i class="fa-solid fa-list-check"></i> Inserir notas individualmente
+                    </button>
+
+                    <!-- Inputs semanais para simulação, inicialmente ocultos -->
+                    <div id="notas-individuais-sim" class="hidden-inputs">
+                        <input type="number" class="input" id="nota-semana1-sim" placeholder="Semana 1" min="0" max="10">
+                        <input type="number" class="input" id="nota-semana2-sim" placeholder="Semana 2" min="0" max="10">
+                        <input type="number" class="input" id="nota-semana3-sim" placeholder="Semana 3" min="0" max="10">
+                        <input type="number" class="input" id="nota-semana4-sim" placeholder="Semana 4" min="0" max="10">
+                        <input type="number" class="input" id="nota-semana5-sim" placeholder="Semana 5" min="0" max="10">
+                        <input type="number" class="input" id="nota-semana6-sim" placeholder="Semana 6" min="0" max="10">
+                        <input type="number" class="input" id="nota-semana7-sim" placeholder="Semana 7" min="0" max="10">
+                    </div>
+
+                    <!-- Resultado da simulação, inicialmente oculto -->
+                    <div id="resultado-simular-regular" style="display:none; margin-top:15px;">
+                        <p>Para ser aprovado, você precisará tirar esta nota na prova:</p>
+                        <span id="nota-necessaria-regular"></span>
+                    </div>
+
+                    <!-- Botão para calcular nota necessária (simulação) -->
+                    <button class="btn" id="btn-calcular-sim-regular">
+                        <i class="fa-solid fa-calculator"></i> Calcular
+                    </button>
+                </div>
+            </section>
+
+            <!-- ===== Tela: Simulação Média Exame ===== -->
+            <section class="screen" id="screen-simular-exame">
+                <div class="card">
+                    <h2>Simule a nota mínima necessária no exame</h2>
+                    <p>Digite sua média regular que levou ao exame para descobrir a nota mínima necessária na prova.</p>
+
+                    <!-- Input média regular para simulação de exame -->
+                    <input type="number" class="input" id="media-regular-sim-exame" placeholder="Média Regular (0 a 5)" min="0" max="5">
+
+                    <!-- Resultado da simulação do exame, inicialmente oculto -->
+                    <div id="resultado-simular-exame" style="display:none; margin-top:15px;">
+                        <p>Para passar, você precisará tirar esta nota na prova:</p>
+                        <span id="nota-necessaria-exame"></span>
+                    </div>
+
+                    <!-- Botão para calcular nota necessária no exame -->
+                    <button class="btn" id="btn-calcular-sim-exame">
+                        <i class="fa-solid fa-calculator"></i> Calcular
+                    </button>
+                </div>
+            </section>
+
+            <!-- ===== Tela: Resultado ===== -->
+            <section class="screen" id="screen-resultado">
+                <div class="card">
+                    <!-- Título do resultado (aprovado/reprovado) -->
+                    <h2 id="resultado-titulo"></h2>
+                    <!-- Descrição detalhada do resultado -->
+                    <p id="resultado-descricao"></p>
+                    <!-- Nota final ou informação adicional -->
+                    <div class="resultado-box" id="resultado-nota"></div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ===== Footer (barra inferior fixa) ===== -->
+    <footer class="footer">
+        <p>Feito por Lxksz.</p>
+        <div class="footer-links">
+            <!-- Links para GitHub e LinkedIn -->
+            <a href="https://github.com/lu-stroppa" target="_blank"><i class="fa-brands fa-github"></i></a>
+            <i class="fa-regular fa-snowflake"></i>
+            <a href="https://www.linkedin.com/in/lucas-stroppa1210" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+        </div>
+    </footer>
+
+<!-- Script JS principal -->
+<script src="script.js"></script>
+</body>
+</html>
